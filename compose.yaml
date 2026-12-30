@@ -1,0 +1,101 @@
+name: audience-dashboard
+
+x-api-environment: &api-environment
+  DATABASE_URL: postgresql://${POSTGRES_USER:-audience}:${POSTGRES_PASSWORD:-audience}@db:5432/${POSTGRES_DB:-audience}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-audience}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-audience}
+      POSTGRES_DB: ${POSTGRES_DB:-audience}
+    ports:
+      - "127.0.0.1:${AUDIENCE_DB_PORT:-54329}:5432"
+    volumes:
+      - audience-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Applique les migrations puis charge les données de démonstration, et s'arrête.
+  setup:
+    build:
+      context: ./backend
+      target: runtime
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    environment: *api-environment
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+      target: runtime
+    environment: *api-environment
+    ports:
+      - "127.0.0.1:${AUDIENCE_API_PORT:-8010}:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: ./frontend
+      target: runtime
+    ports:
+      - "127.0.0.1:${AUDIENCE_WEB_PORT:-5183}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Base séparée, en mémoire, réservée aux tests automatiques.
+  test-db:
+    profiles: ["test"]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: audience
+      POSTGRES_PASSWORD: audience
+      POSTGRES_DB: audience_test
+    ports:
+      - "127.0.0.1:${AUDIENCE_TEST_DB_PORT:-54330}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U audience -d audience_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api-check:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql://audience:audience@test-db:5432/audience_test
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  web-check:
+    profiles: ["test"]
+    build:
+      context: ./frontend
+      target: check
+
+volumes:
+  audience-data:

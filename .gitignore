@@ -1,0 +1,35 @@
+# Secrets et réglages locaux
+.env
+.env.*
+!.env.example
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Preuves locales, exports et données
+/artifacts/
+test-results/
+playwright-report/
+*.log
+*.dump
+*.sqlite*
+*.zip
+audience_*.csv
