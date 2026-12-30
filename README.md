@@ -105,7 +105,7 @@ flowchart LR
 | [`backend/`](backend) | L'API, les requêtes SQL, la création des tables et des données, les tests Python |
 | [`frontend/`](frontend) | La page, les graphiques, les tests de l'interface |
 | [`e2e/`](e2e) | Les parcours dans un vrai navigateur et le calcul indépendant des chiffres |
-| [`docs/`](docs) | La recette, la démonstration en deux minutes, les captures |
+| [`docs/`](docs) | La recette, l'explication du double comptage, les captures |
 
 ### Le trajet d'un filtre
 
@@ -135,7 +135,7 @@ Convention de cette démonstration : toutes les pages d'une session appartiennen
 
 La période précédente est celle de même durée, juste avant. Sans base de comparaison, l'API renvoie `null` et la page affiche « — ».
 
-Une session de trois pages occupe trois lignes après une jointure, et sa durée compterait trois fois. La requête compte donc d'abord les pages de chaque session. [`test_double_counting.py`](backend/tests/test_double_counting.py) montre l'erreur et vérifie le bon résultat.
+Une session de trois pages occupe trois lignes après une jointure, et sa durée compterait trois fois. La requête compte donc d'abord les pages de chaque session. [`test_double_counting.py`](backend/tests/test_double_counting.py) montre l'erreur et vérifie le bon résultat. L'explication complète est dans [`docs/double-comptage.md`](docs/double-comptage.md).
 
 ## API
 
@@ -173,7 +173,7 @@ Les tests Python utilisent une vraie base PostgreSQL, séparée et en mémoire. 
 | Parcours dans Chrome et refus de l'API | 45 réussis |
 | Chiffres recalculés à part, puis comparés à l'API | 35 cas, aucun écart |
 
-Le détail est dans [`docs/recette.md`](docs/recette.md), et une présentation du code en deux minutes dans [`docs/demonstration.md`](docs/demonstration.md).
+Le détail est dans [`docs/recette.md`](docs/recette.md).
 
 ## Choix et limites
 

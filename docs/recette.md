@@ -82,7 +82,7 @@ Neuf captures ont été comparées à l'œil, côte à côte, avec le design de 
 
 ## Le double comptage
 
-Le changement d'une ligne décrit dans [`demonstration.md`](demonstration.md) a été essayé sur une copie temporaire du backend. Le test visé échoue (`assert 7 == 4`), ainsi que huit autres tests de la suite. La ligne remise, les trois tests du fichier passent. L'essai a été refait dans le clone neuf avec les commandes Docker de la démonstration : même échec, puis même succès.
+Le changement d'une ligne décrit dans [`double-comptage.md`](double-comptage.md) a été essayé sur une copie temporaire du backend. Le test visé échoue (`assert 7 == 4`), ainsi que huit autres tests de la suite. La ligne remise, les trois tests du fichier passent. L'essai a été refait dans le clone neuf avec les commandes Docker de cette page : même échec, puis même succès.
 
 ## Exploitation et livraison
 
