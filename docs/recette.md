@@ -1,6 +1,6 @@
 # Recette
 
-Contrôles exécutés le 30 décembre 2026 sur le projet lancé avec Docker Compose, avec Chrome. Une ligne « À compléter » signale un contrôle dont le résultat n'est pas encore inscrit.
+Contrôles exécutés le 30 décembre 2026 sur le projet lancé avec Docker Compose, avec Chrome.
 
 ## En résumé
 
@@ -82,7 +82,7 @@ Neuf captures ont été comparées à l'œil, côte à côte, avec le design de 
 
 ## Le double comptage
 
-Le changement d'une ligne décrit dans [`demonstration.md`](demonstration.md) a été essayé sur une copie temporaire du backend. Le test visé échoue (`assert 7 == 4`), ainsi que huit autres tests de la suite. La ligne remise, les trois tests du fichier passent.
+Le changement d'une ligne décrit dans [`demonstration.md`](demonstration.md) a été essayé sur une copie temporaire du backend. Le test visé échoue (`assert 7 == 4`), ainsi que huit autres tests de la suite. La ligne remise, les trois tests du fichier passent. L'essai a été refait dans le clone neuf avec les commandes Docker de la démonstration : même échec, puis même succès.
 
 ## Exploitation et livraison
 
@@ -93,4 +93,4 @@ Le changement d'une ligne décrit dans [`demonstration.md`](demonstration.md) a 
 | Coupure réelle de l'API, puis reprise | Réussi : message d'erreur sur la page, « Réessayer » rend les chiffres après recréation du conteneur |
 | Coupure réelle de la base, puis reprise | Réussi : erreur 503 en 3 secondes, reprise sans relancer l'API |
 | Deuxième démarrage : mêmes chiffres, aucune ligne en double | Réussi : 229 904 sessions, 563 304 pages vues et réponse identique avant et après |
-| Démarrage depuis un clone neuf | À compléter |
+| Démarrage depuis un clone neuf, sans cache Docker, avec sa propre base | Réussi en 35 secondes sur un ordinateur portable ; tous les contrôles rejoués, mêmes chiffres |
