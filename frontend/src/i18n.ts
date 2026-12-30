@@ -1,0 +1,242 @@
+import { createContext, useContext } from 'react'
+import type { Country, Device, Lang, Section, Source } from './api'
+import { createFormat, type Format } from './format'
+import type { Dimension, Metric, SortKey } from './state'
+
+const fr = {
+  title: 'Vue d’ensemble',
+  sample: 'Données fictives',
+  footer: 'Audience fictive d’un média européen',
+  language: 'Langue',
+  reset: 'Réinitialiser',
+  export: 'Exporter',
+  exportLabel: 'Exporter le CSV',
+  exportTitle: 'Exporter les données au format CSV',
+  exportReady: (days: number) => `CSV préparé · ${days} ${days === 1 ? 'jour' : 'jours'}`,
+  exportFailed: 'Export impossible.',
+  close: 'Fermer',
+  comparison: (days: number) =>
+    days === 1 ? 'Comparaison avec la veille' : `Par rapport aux ${days} jours précédents`,
+  previousPeriod: 'Période précédente',
+  sessions: 'sessions',
+  metrics: {
+    visitors: 'Visiteurs uniques',
+    views: 'Pages vues',
+    avg_session_seconds: 'Durée moyenne',
+    bounce_pct: 'Taux de rebond',
+  } as Record<Metric, string>,
+  sessionDuration: 'Durée des sessions',
+  definitions: {
+    visitors:
+      'Personnes distinctes ayant consulté le site sur la période. Une personne présente plusieurs jours ne compte qu’une fois dans le total.',
+    views: 'Nombre total de pages consultées, y compris les consultations répétées.',
+    avg_session_seconds: 'Temps total passé sur le site divisé par le nombre de sessions.',
+    bounce_pct: 'Part des sessions limitées à une seule page. Une baisse apparaît en vert.',
+  } as Record<Metric, string>,
+  all: {
+    country: 'Tous les pays',
+    section: 'Toutes les rubriques',
+    device: 'Tous les appareils',
+  } as Record<Dimension, string>,
+  filterNames: { country: 'Pays', section: 'Rubrique', device: 'Appareil' } as Record<Dimension, string>,
+  country: {
+    FR: 'France',
+    BE: 'Belgique',
+    CH: 'Suisse',
+    DE: 'Allemagne',
+    ES: 'Espagne',
+    IT: 'Italie',
+  } as Record<Country, string>,
+  section: {
+    society: 'Société',
+    environment: 'Environnement',
+    culture: 'Culture',
+    business: 'Économie',
+    sport: 'Sport',
+  } as Record<Section, string>,
+  device: { mobile: 'Mobile', desktop: 'Ordinateur', tablet: 'Tablette' } as Record<Device, string>,
+  source: {
+    organic: 'Recherche organique',
+    direct: 'Accès direct',
+    social: 'Réseaux sociaux',
+    referral: 'Sites référents',
+    newsletter: 'Newsletter',
+  } as Record<Source, string>,
+  trend: 'Évolution de l’audience',
+  daily: 'Par jour',
+  weekly: 'Par semaine',
+  granularity: 'Regroupement',
+  expand: 'Agrandir le graphique',
+  minimum: 'Minimum',
+  maximum: 'maximum',
+  noData: 'Aucune donnée',
+  devices: 'Appareils',
+  deviceDetails: 'Détails des appareils',
+  deviceModal: 'Sessions par appareil',
+  deviceNote:
+    'Répartition des sessions par appareil. Sélectionne une ligne du graphique pour filtrer toute la page.',
+  sources: 'Sources de trafic',
+  sourceDetails: 'Détail des sources',
+  sourceNote: 'Les sessions sont regroupées par canal d’arrivée sur le site.',
+  articles: 'Articles les plus lus',
+  allArticles: 'Tous les articles',
+  viewAll: 'Voir tout',
+  headings: { views: 'Pages vues', read: 'Lecture moy.', change: 'Évolution' } as Record<SortKey, string>,
+  pageRange: (from: number, to: number, total: number) => `${from}–${to} sur ${total} articles`,
+  previousPage: 'Page précédente',
+  nextPage: 'Page suivante',
+  dailyViews: 'Pages vues par jour',
+  dayCount: (days: number) => `${days} ${days === 1 ? 'jour' : 'jours'}`,
+  weekDays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+  calendar: 'Choisir une période',
+  previousMonth: 'Mois précédent',
+  nextMonth: 'Mois suivant',
+  chooseEnd: 'Choisis la fin de la période',
+  cancel: 'Annuler',
+  apply: 'Appliquer',
+  guide: 'Guide de lecture',
+  guideLabel: 'Guide de lecture',
+  guideSubtitle: 'Démonstration interactive · Données fictives',
+  guideIntro:
+    'Sélectionne un indicateur pour changer la courbe. Clique sur la légende de la période précédente pour la masquer ou la réafficher. Le calendrier permet de sélectionner jusqu’à 90 jours consécutifs en 2026.',
+  guideOutro:
+    'Les variations sont relatives à la période de même durée qui précède la sélection. Les semaines regroupent sept jours à partir de la date de début. La dernière peut être incomplète.',
+  loading: 'Chargement des données…',
+  retry: 'Réessayer',
+  errorTitle: 'Impossible d’afficher les données',
+  emptyTitle: 'Aucune visite pour cette sélection',
+  emptyText: 'Élargis la période ou retire un filtre.',
+  errors: {
+    network: 'Le serveur ne répond pas. Vérifie qu’il est démarré, puis réessaie.',
+    database_unavailable: 'La base de données ne répond pas. Réessaie dans un instant.',
+    range_too_long: 'La période ne peut pas dépasser 90 jours.',
+    date_out_of_range: 'Les dates vont du 1er janvier au 30 décembre 2026.',
+    dates_reversed: 'La date de fin doit suivre la date de début.',
+    invalid_parameter: 'Un filtre n’est pas valide.',
+    unknown_parameter: 'Un filtre n’est pas reconnu.',
+    article_not_found: 'Cet article est introuvable.',
+  } as Record<string, string>,
+  unknownError: 'Une erreur est survenue. Réessaie dans un instant.',
+}
+
+export type Texts = typeof fr
+
+const en: Texts = {
+  title: 'Overview',
+  sample: 'Sample data',
+  footer: 'Sample audience of a European publication',
+  language: 'Language',
+  reset: 'Reset',
+  export: 'Export',
+  exportLabel: 'Export CSV',
+  exportTitle: 'Export data in CSV format',
+  exportReady: (days) => `CSV ready · ${days} ${days === 1 ? 'day' : 'days'}`,
+  exportFailed: 'Export failed.',
+  close: 'Close',
+  comparison: (days) =>
+    days === 1 ? 'Compared with the day before' : `Compared with the previous ${days} days`,
+  previousPeriod: 'Previous period',
+  sessions: 'sessions',
+  metrics: {
+    visitors: 'Unique visitors',
+    views: 'Page views',
+    avg_session_seconds: 'Avg. session time',
+    bounce_pct: 'Bounce rate',
+  },
+  sessionDuration: 'Session duration',
+  definitions: {
+    visitors:
+      'Distinct people who visited the site over the period. A returning visitor counts only once in the total.',
+    views: 'Total number of page views, including repeat views.',
+    avg_session_seconds: 'Total time spent on the site divided by the number of sessions.',
+    bounce_pct: 'Share of sessions with a single page view. A decrease is shown in green.',
+  },
+  all: { country: 'All countries', section: 'All sections', device: 'All devices' },
+  filterNames: { country: 'Country', section: 'Section', device: 'Device' },
+  country: { FR: 'France', BE: 'Belgium', CH: 'Switzerland', DE: 'Germany', ES: 'Spain', IT: 'Italy' },
+  section: {
+    society: 'Society',
+    environment: 'Environment',
+    culture: 'Culture',
+    business: 'Business',
+    sport: 'Sport',
+  },
+  device: { mobile: 'Mobile', desktop: 'Desktop', tablet: 'Tablet' },
+  source: {
+    organic: 'Organic search',
+    direct: 'Direct',
+    social: 'Social media',
+    referral: 'Referrals',
+    newsletter: 'Newsletter',
+  },
+  trend: 'Audience over time',
+  daily: 'Daily',
+  weekly: 'Weekly',
+  granularity: 'Grouping',
+  expand: 'Expand chart',
+  minimum: 'Low',
+  maximum: 'high',
+  noData: 'No data',
+  devices: 'Devices',
+  deviceDetails: 'Device details',
+  deviceModal: 'Sessions by device',
+  deviceNote: 'Sessions by device. Choose a device in the chart to filter the dashboard.',
+  sources: 'Traffic sources',
+  sourceDetails: 'Traffic details',
+  sourceNote: 'Sessions grouped by how readers reached the site.',
+  articles: 'Most read articles',
+  allArticles: 'All articles',
+  viewAll: 'View all',
+  headings: { views: 'Page views', read: 'Avg. read', change: 'Change' },
+  pageRange: (from, to, total) => `${from}–${to} of ${total} articles`,
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  dailyViews: 'Daily page views',
+  dayCount: (days) => `${days} ${days === 1 ? 'day' : 'days'}`,
+  weekDays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+  calendar: 'Choose a period',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  chooseEnd: 'Choose the end date',
+  cancel: 'Cancel',
+  apply: 'Apply',
+  guide: 'Reading guide',
+  guideLabel: 'Guide',
+  guideSubtitle: 'Interactive demo · Sample data',
+  guideIntro:
+    'Select a metric to update the chart. Click the previous period legend to show or hide it. Select up to 90 consecutive days in 2026.',
+  guideOutro:
+    'All changes are relative to the preceding period of equal length. Weeks are seven-day groups starting at the first day of the range. The last may be partial.',
+  loading: 'Loading data…',
+  retry: 'Try again',
+  errorTitle: 'The data could not be displayed',
+  emptyTitle: 'No visits for this selection',
+  emptyText: 'Widen the period or remove a filter.',
+  errors: {
+    network: 'The server is not responding. Check that it is running, then try again.',
+    database_unavailable: 'The database is not responding. Try again in a moment.',
+    range_too_long: 'The period cannot exceed 90 days.',
+    date_out_of_range: 'Dates run from 1 January to 30 December 2026.',
+    dates_reversed: 'The end date must follow the start date.',
+    invalid_parameter: 'One of the filters is not valid.',
+    unknown_parameter: 'One of the filters is not recognised.',
+    article_not_found: 'This article could not be found.',
+  },
+  unknownError: 'Something went wrong. Try again in a moment.',
+}
+
+export interface I18n {
+  lang: Lang
+  t: Texts
+  f: Format
+}
+
+export const i18n: Record<Lang, I18n> = {
+  fr: { lang: 'fr', t: fr, f: createFormat('fr') },
+  en: { lang: 'en', t: en, f: createFormat('en') },
+}
+
+export const I18nContext = createContext<I18n>(i18n.fr)
+export const useI18n = () => useContext(I18nContext)
+
+export const errorText = (t: Texts, code: string) => t.errors[code] ?? t.unknownError
