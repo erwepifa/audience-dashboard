@@ -1,0 +1,251 @@
+{
+  "filters": {
+    "start": "2026-12-01",
+    "end": "2026-12-02",
+    "country": null,
+    "section": null,
+    "device": null,
+    "granularity": "day"
+  },
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-02",
+    "days": 2
+  },
+  "previous_period": {
+    "start": "2026-11-29",
+    "end": "2026-11-30",
+    "days": 2
+  },
+  "units": {
+    "visitors": "count",
+    "sessions": "count",
+    "views": "count",
+    "avg_session_seconds": "seconds",
+    "avg_read_seconds": "seconds",
+    "bounce_pct": "percent",
+    "share_pct": "percent",
+    "change_pct": "percent"
+  },
+  "summary": {
+    "visitors": {
+      "current": 3,
+      "previous": 2,
+      "change_pct": 50.0
+    },
+    "sessions": {
+      "current": 4,
+      "previous": 2,
+      "change_pct": 100.0
+    },
+    "views": {
+      "current": 7,
+      "previous": 2,
+      "change_pct": 250.0
+    },
+    "avg_session_seconds": {
+      "current": 105.0,
+      "previous": 60.0,
+      "change_pct": 75.0
+    },
+    "bounce_pct": {
+      "current": 50.0,
+      "previous": 100.0,
+      "change_pct": -50.0
+    }
+  },
+  "daily": [
+    {
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "visitors": 3,
+      "sessions": 3,
+      "views": 4,
+      "avg_session_seconds": 70.0,
+      "bounce_pct": 66.66666666666667
+    },
+    {
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "visitors": 1,
+      "sessions": 1,
+      "views": 3,
+      "avg_session_seconds": 210.0,
+      "bounce_pct": 0.0
+    }
+  ],
+  "trend": [
+    {
+      "current": {
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "visitors": 3,
+        "sessions": 3,
+        "views": 4,
+        "avg_session_seconds": 70.0,
+        "bounce_pct": 66.66666666666667
+      },
+      "previous": {
+        "start": "2026-11-29",
+        "end": "2026-11-29",
+        "visitors": 1,
+        "sessions": 1,
+        "views": 1,
+        "avg_session_seconds": 40.0,
+        "bounce_pct": 100.0
+      }
+    },
+    {
+      "current": {
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "visitors": 1,
+        "sessions": 1,
+        "views": 3,
+        "avg_session_seconds": 210.0,
+        "bounce_pct": 0.0
+      },
+      "previous": {
+        "start": "2026-11-30",
+        "end": "2026-11-30",
+        "visitors": 1,
+        "sessions": 1,
+        "views": 1,
+        "avg_session_seconds": 80.0,
+        "bounce_pct": 100.0
+      }
+    }
+  ],
+  "devices": [
+    {
+      "code": "mobile",
+      "sessions": {
+        "current": 2,
+        "previous": 1,
+        "change_pct": 100.0
+      },
+      "share_pct": 50.0
+    },
+    {
+      "code": "desktop",
+      "sessions": {
+        "current": 2,
+        "previous": 1,
+        "change_pct": 100.0
+      },
+      "share_pct": 50.0
+    },
+    {
+      "code": "tablet",
+      "sessions": {
+        "current": 0,
+        "previous": 0,
+        "change_pct": null
+      },
+      "share_pct": 0.0
+    }
+  ],
+  "sources": [
+    {
+      "code": "organic",
+      "sessions": {
+        "current": 2,
+        "previous": 1,
+        "change_pct": 100.0
+      },
+      "share_pct": 50.0
+    },
+    {
+      "code": "direct",
+      "sessions": {
+        "current": 2,
+        "previous": 1,
+        "change_pct": 100.0
+      },
+      "share_pct": 50.0
+    },
+    {
+      "code": "social",
+      "sessions": {
+        "current": 0,
+        "previous": 0,
+        "change_pct": null
+      },
+      "share_pct": 0.0
+    },
+    {
+      "code": "referral",
+      "sessions": {
+        "current": 0,
+        "previous": 0,
+        "change_pct": null
+      },
+      "share_pct": 0.0
+    },
+    {
+      "code": "newsletter",
+      "sessions": {
+        "current": 0,
+        "previous": 0,
+        "change_pct": null
+      },
+      "share_pct": 0.0
+    }
+  ],
+  "articles": [
+    {
+      "id": "A",
+      "section": "environment",
+      "title": {
+        "fr": "Dans les Alpes, les glaciers changent de visage",
+        "en": "How the glaciers of the Alps are changing"
+      },
+      "views": {
+        "current": 4,
+        "previous": 1,
+        "change_pct": 300.0
+      },
+      "avg_read_seconds": {
+        "current": 56.25,
+        "previous": 32.0,
+        "change_pct": 75.78125
+      }
+    },
+    {
+      "id": "B",
+      "section": "environment",
+      "title": {
+        "fr": "En Méditerranée, la vie reprend sous la surface",
+        "en": "New life beneath the Mediterranean"
+      },
+      "views": {
+        "current": 2,
+        "previous": 1,
+        "change_pct": 100.0
+      },
+      "avg_read_seconds": {
+        "current": 50.0,
+        "previous": 70.0,
+        "change_pct": -28.571428571428573
+      }
+    },
+    {
+      "id": "C",
+      "section": "sport",
+      "title": {
+        "fr": "Dans les coulisses d’un départ de transat",
+        "en": "Behind the scenes at the start of an ocean race"
+      },
+      "views": {
+        "current": 1,
+        "previous": 0,
+        "change_pct": null
+      },
+      "avg_read_seconds": {
+        "current": 50.0,
+        "previous": null,
+        "change_pct": null
+      }
+    }
+  ]
+}
