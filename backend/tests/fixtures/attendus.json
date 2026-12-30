@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-01",
+  "end": "2026-12-02",
+  "previous_start": "2026-11-29",
+  "previous_end": "2026-11-30",
+  "current": {"visitors": 3, "sessions": 4, "views": 7, "avg_session_seconds": 105, "bounce_pct": 50},
+  "previous": {"visitors": 2, "sessions": 2, "views": 2, "avg_session_seconds": 60, "bounce_pct": 100},
+  "change_pct": {"visitors": 50, "sessions": 100, "views": 250, "avg_session_seconds": 75, "bounce_pct": -50},
+  "days": {
+    "2026-12-01": {"visitors": 3, "sessions": 3, "views": 4, "avg_session_seconds": 70, "bounce_pct": 66.66666666666667},
+    "2026-12-02": {"visitors": 1, "sessions": 1, "views": 3, "avg_session_seconds": 210, "bounce_pct": 0}
+  },
+  "sessions_by_device": {"mobile": 2, "desktop": 2, "tablet": 0},
+  "sessions_by_source": {"organic": 2, "direct": 2, "social": 0, "referral": 0, "newsletter": 0},
+  "articles": {
+    "A": {"views": 4, "avg_read_seconds": 56.25, "change_pct": 300},
+    "B": {"views": 2, "avg_read_seconds": 50, "change_pct": 100},
+    "C": {"views": 1, "avg_read_seconds": 50, "change_pct": null}
+  },
+  "filtered": {
+    "filters": {"country": "FR", "device": "mobile", "section": "environment"},
+    "current": {"visitors": 2, "sessions": 2, "views": 3, "avg_session_seconds": 75, "bounce_pct": 50},
+    "previous": {"visitors": 1, "sessions": 1, "views": 1, "avg_session_seconds": 40, "bounce_pct": 100}
+  }
+}
