@@ -1,4 +1,5 @@
 // Captures de la page aux tailles de référence : node capture.mjs [dossier] [adresse]
+// SCALE=2 double leur netteté, comme pour celles du README.
 import { mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
@@ -6,11 +7,12 @@ const folder = process.argv[2] ?? '../artifacts'
 const url = process.argv[3] ?? process.env.BASE_URL ?? 'http://127.0.0.1:5183'
 
 await mkdir(folder, { recursive: true })
+const deviceScaleFactor = Number(process.env.SCALE ?? 1)
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome' })
 
 async function shot(name, width, height, prepare, fullPage = true) {
   const page = await browser.newPage({
-    viewport: { width, height }, locale: 'fr-FR', timezoneId: 'Europe/Paris',
+    viewport: { width, height }, deviceScaleFactor, locale: 'fr-FR', timezoneId: 'Europe/Paris',
   })
   await page.goto(url)
   await page.locator('.metric .kNumber').first().waitFor()
