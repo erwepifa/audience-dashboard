@@ -1,0 +1,41 @@
+[project]
+name = "audience-api"
+version = "1.0.0"
+description = "API de lecture d'audience : FastAPI et PostgreSQL"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.170.6",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.11",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Textes en français : apostrophes et tirets typographiques sont voulus.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+files = ["app", "migrations", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
